@@ -1,0 +1,43 @@
+# Build / compilação
+*.class
+**/target/
+**/build/
+
+# Maven wrapper
+.mvn/
+
+# IDEs
+**/.idea/
+**/*.iml
+**/.classpath
+**/.project
+**/.settings/
+**/.metadata/
+**/bin/
+
+# Artefatos Java
+**/*.jar
+**/*.war
+**/*.ear
+**/*.bak
+
+# Logs e crash
+**/*.log
+hs_err_pid*
+
+# Segredos e chaves
+**/*.pem
+**/*.ppk
+**/*.key
+**/*.crt
+
+# Arquivos locais de ambiente
+**/.env
+**/*.env
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Node (caso exista em alguma subpasta do repo)
+**/node_modules/
