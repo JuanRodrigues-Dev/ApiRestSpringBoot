@@ -1,5 +1,6 @@
 package juanrodriguesdev.springboot.controllers;
 
+import juanrodriguesdev.springboot.exception.UnsupportedMathOperationException;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -14,12 +15,12 @@ public class MathController {
             @PathVariable("numberOne") String numberOne,
             @PathVariable("numberTwo") String numberTwo
     ) throws Exception {
-        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new IllegalArgumentException();
+        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Invalid number");
         return convertToDouble(numberOne) + convertToDouble(numberTwo);
     }
 
     private  Double convertToDouble(String strnumber) {
-        if (strnumber == null || strnumber.isEmpty()) throw new IllegalArgumentException();
+        if (strnumber == null || strnumber.isEmpty()) throw new UnsupportedMathOperationException("Invalid number");
         String number = strnumber.replace(",", ".");
         return Double.parseDouble(number);
     }
