@@ -1,78 +1,79 @@
 package juanrodriguesdev.springboot.controllers;
 
 import juanrodriguesdev.springboot.exception.UnsupportedMathOperationException;
+import juanrodriguesdev.springboot.service.MathService;
+import juanrodriguesdev.springboot.util.NumberConverter;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-@RequestMapping("/math")
+@RequestMapping("/api/v1/math")
 public class MathController {
 
-    // http://localhost:8080/math/sum/3/5
-    @RequestMapping("/sum/{numberOne}/{numberTwo}")
-    public Double sum (
-            @PathVariable("numberOne") String numberOne,
-            @PathVariable("numberTwo") String numberTwo
-    ) throws Exception {
-        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Invalid number");
-        return convertToDouble(numberOne) + convertToDouble(numberTwo);
+    private final MathService mathService;
+
+    public MathController(MathService mathService) {
+        this.mathService = mathService;
     }
 
-    @RequestMapping("/substract/{numberOne}/{numberTwo}")
-    public double substract(
-            @PathVariable("numberOne") String numberOne,
-            @PathVariable("numberTwo") String numberTwo) throws Exception {
-        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Invalid number");
-        return convertToDouble(numberOne) - convertToDouble(numberTwo);
+    @GetMapping("/sum/{numberOne}/{numberTwo}")
+    public Double sum(
+            @PathVariable String numberOne,
+            @PathVariable String numberTwo) {
+        return mathService.sum(
+                NumberConverter.convertToDouble(numberOne),
+                NumberConverter.convertToDouble(numberTwo)
+        );
     }
 
-    @RequestMapping("/multiply/{numberOne}/{numberTwo}")
-    public double multiply(
-            @PathVariable("numberOne") String numberOne,
-            @PathVariable("numberTwo") String numberTwo
-    )throws Exception {
-        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Invalid number");
-        return convertToDouble(numberOne) * convertToDouble(numberTwo);
-    }
-    @RequestMapping("/divide/{numberOne}/{numberTwo}")
-    public double divide(
-            @PathVariable("numberOne") String numberOne,
-            @PathVariable("numberTwo") String numberTwo
-    )throws Exception {
-        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Invalid number");
-        if (convertToDouble(numberTwo) == 0) throw new UnsupportedMathOperationException("Division by zero");
-        return convertToDouble(numberOne) / convertToDouble(numberTwo);
+    @GetMapping("/subtract/{numberOne}/{numberTwo}")
+    public Double subtract(
+            @PathVariable String numberOne,
+            @PathVariable String numberTwo) {
+        return mathService.subtract(
+                NumberConverter.convertToDouble(numberOne),
+                NumberConverter.convertToDouble(numberTwo)
+        );
     }
 
-    @RequestMapping("/mean/{numberOne}/{numberTwo}")
-    public double mean(
-            @PathVariable("numberOne") String numberOne,
-            @PathVariable("numberTwo") String numberTwo
-    )throws Exception {
-        if (!isNumeric(numberOne) || !isNumeric(numberTwo)) throw new UnsupportedMathOperationException("Invalid number");
-        return (convertToDouble(numberOne) + convertToDouble(numberTwo)) / 2;
+    @GetMapping("/multiply/{numberOne}/{numberTwo}")
+    public Double multiply(
+            @PathVariable String numberOne,
+            @PathVariable String numberTwo) {
+        return mathService.multiply(
+                NumberConverter.convertToDouble(numberOne),
+                NumberConverter.convertToDouble(numberTwo)
+        );
     }
 
-    @RequestMapping("/square/{number}")
-    public double square(
-            @PathVariable("number") String number
-    )throws Exception {
-        if (!isNumeric(number)) throw new UnsupportedMathOperationException("Invalid number");
-        return Math.pow(convertToDouble(number), 2);
+    @GetMapping("/divide/{numberOne}/{numberTwo}")
+    public Double divide(
+            @PathVariable String numberOne,
+            @PathVariable String numberTwo) {
+        Double divisor = NumberConverter.convertToDouble(numberTwo);
+        if (divisor == 0) {
+            throw new UnsupportedMathOperationException("Division by zero is not allowed");
+        }
+        return mathService.divide(
+                NumberConverter.convertToDouble(numberOne),
+                divisor
+        );
     }
 
-
-
-    private  Double convertToDouble(String strnumber) {
-        if (strnumber == null || strnumber.isEmpty()) throw new UnsupportedMathOperationException("Invalid number");
-        String number = strnumber.replace(",", ".");
-        return Double.parseDouble(number);
+    @GetMapping("/mean/{numberOne}/{numberTwo}")
+    public Double mean(
+            @PathVariable String numberOne,
+            @PathVariable String numberTwo) {
+        return mathService.mean(
+                NumberConverter.convertToDouble(numberOne),
+                NumberConverter.convertToDouble(numberTwo)
+        );
     }
 
-    public boolean isNumeric(String strnumber) {
-        if (strnumber == null || strnumber.isEmpty()) return false;
-        String number = strnumber.replace(",", ".");
-        return (number.matches("[-+]?[0-9]*\\.?[0-9]+")) ;
+    @GetMapping("/square/{number}")
+    public Double square(@PathVariable String number) {
+        return mathService.square(NumberConverter.convertToDouble(number));
     }
 }
