@@ -1,7 +1,10 @@
 package juanrodriguesdev.springboot.service;
 
+import juanrodriguesdev.springboot.dtos.PersonDTO;
+import juanrodriguesdev.springboot.mapper.ObjectMapper;
 import juanrodriguesdev.springboot.model.Person;
 import juanrodriguesdev.springboot.repository.PersonRepository;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -9,7 +12,6 @@ import org.springframework.stereotype.Service;
 import java.lang.module.ResolutionException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.logging.Logger;
 
 import java.util.concurrent.atomic.AtomicLong;
 
@@ -17,27 +19,30 @@ import java.util.concurrent.atomic.AtomicLong;
 public class PersonService {
     private final AtomicLong counter = new AtomicLong();
 
-    private Logger logger = Logger.getLogger(PersonService.class.getName());
+    private Logger logger = LoggerFactory.getLogger(PersonService.class.getName());
 
     @Autowired
     PersonRepository personRepository;
 
-    public List<Person> findAll() {
+    public List<PersonDTO> findAll() {
         logger.info("Finding all Persons!");
-        return personRepository.findAll();
+        return ObjectMapper.parseListObjects(personRepository.findAll(),PersonDTO.class);
     }
-    public Person findById(Long  id) {
+    public PersonDTO findById(Long  id) {
         logger.info("Finding person with id");
-        return personRepository.findById(id)
+        var entity = personRepository.findById(id)
                 .orElseThrow(()-> new ResolutionException("No Records"));
+        return ObjectMapper.parseObject(entity, PersonDTO.class);
     }
 
-    public Person create(Person person) {
+    public PersonDTO create(PersonDTO person) {
         logger.info("Creating one Person!");
-        return personRepository.save(person);
+        var entity = ObjectMapper.parseObject(person, Person.class);
+
+        return ObjectMapper.parseObject(personRepository.save(entity), PersonDTO.class);
     }
 
-    public Person update(Person person) {
+    public PersonDTO update(PersonDTO person) {
         logger.info("Updating one Person!");
         Person entity = personRepository.findById(person.getId())
                 .orElseThrow(()-> new ResolutionException("No Records"));
@@ -45,7 +50,8 @@ public class PersonService {
         entity.setLastName(person.getLastName());
         entity.setAddress(person.getAddress());
         entity.setGender(person.getGender());
-        return personRepository.save(entity);
+
+        return ObjectMapper.parseObject(personRepository.save(entity), PersonDTO.class);
     }
 
     public void delete(Long id) {
