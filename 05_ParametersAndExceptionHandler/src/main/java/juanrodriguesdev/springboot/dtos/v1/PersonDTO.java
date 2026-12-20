@@ -1,6 +1,4 @@
-package juanrodriguesdev.springboot.dtos;
-
-import jakarta.persistence.*;
+package juanrodriguesdev.springboot.dtos.v1;
 
 import java.io.Serializable;
 import java.util.Objects;

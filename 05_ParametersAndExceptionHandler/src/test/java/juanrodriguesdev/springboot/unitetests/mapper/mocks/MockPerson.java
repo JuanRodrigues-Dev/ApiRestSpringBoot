@@ -3,7 +3,7 @@ package juanrodriguesdev.springboot.unitetests.mapper.mocks;
 import java.util.ArrayList;
 import java.util.List;
 
-import juanrodriguesdev.springboot.dtos.PersonDTO;
+import juanrodriguesdev.springboot.dtos.v1.PersonDTO;
 import juanrodriguesdev.springboot.model.Person;
 
 public class MockPerson {

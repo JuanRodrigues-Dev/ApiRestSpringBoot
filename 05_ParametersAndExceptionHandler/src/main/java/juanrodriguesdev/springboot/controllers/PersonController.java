@@ -1,7 +1,7 @@
 package juanrodriguesdev.springboot.controllers;
 
-import juanrodriguesdev.springboot.dtos.PersonDTO;
-import juanrodriguesdev.springboot.model.Person;
+import juanrodriguesdev.springboot.dtos.v1.PersonDTO;
+import juanrodriguesdev.springboot.dtos.v2.PersonDTOv2;
 import juanrodriguesdev.springboot.service.PersonService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -36,6 +36,14 @@ public class PersonController {
     )
     public PersonDTO create(@RequestBody PersonDTO person) {
         return personService.create(person);
+    }
+    @PostMapping(
+            value = "/v2",
+            consumes = MediaType.APPLICATION_JSON_VALUE,
+            produces = MediaType.APPLICATION_JSON_VALUE
+    )
+    public PersonDTOv2 createv2(@RequestBody PersonDTOv2 person) {
+        return personService.createv2(person);
     }
 
     @PutMapping(

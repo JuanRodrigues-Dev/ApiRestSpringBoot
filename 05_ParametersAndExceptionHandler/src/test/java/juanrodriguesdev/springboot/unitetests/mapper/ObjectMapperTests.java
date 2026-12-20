@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.util.List;
 
-import juanrodriguesdev.springboot.dtos.PersonDTO;
+import juanrodriguesdev.springboot.dtos.v1.PersonDTO;
 import juanrodriguesdev.springboot.model.Person;
 import juanrodriguesdev.springboot.unitetests.mapper.mocks.MockPerson;
 import org.junit.jupiter.api.BeforeEach;
