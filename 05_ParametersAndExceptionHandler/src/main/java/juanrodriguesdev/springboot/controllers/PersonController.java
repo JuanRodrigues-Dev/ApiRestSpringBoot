@@ -27,7 +27,7 @@ public class PersonController {
             method = RequestMethod.GET,
             produces = MediaType.APPLICATION_JSON_VALUE
     )
-    public String findById(@PathVariable("id") String id) {
+    public String findById(@PathVariable("id") Long id) {
         return personService.findById(id).toString();
     }
 
