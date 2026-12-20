@@ -1,9 +1,12 @@
 package juanrodriguesdev.springboot.service;
 
 import juanrodriguesdev.springboot.model.Person;
+import juanrodriguesdev.springboot.repository.PersonRepository;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.lang.module.ResolutionException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Logger;
@@ -16,55 +19,44 @@ public class PersonService {
 
     private Logger logger = Logger.getLogger(PersonService.class.getName());
 
+    @Autowired
+    PersonRepository personRepository;
+
     public List<Person> findAll() {
-        List<Person> persons = new ArrayList<>();
-        for(int i = 0; i < 10; i++) {
-            Person person = mockPeson(i);
-            persons.addLast(person);
-        }
-        return persons;
+        logger.info("Finding all Persons!");
+        return personRepository.findAll();
+    }
+    public Person findById(Long  id) {
+        logger.info("Finding person with id");
+        return personRepository.findById(id)
+                .orElseThrow(()-> new ResolutionException("No Records"));
     }
 
     public Person create(Person person) {
-
         logger.info("Creating one Person!");
-
-        return person;
+        return personRepository.save(person);
     }
 
     public Person update(Person person) {
-
         logger.info("Updating one Person!");
-
-        return person;
+        Person entity = personRepository.findById(person.getId())
+                .orElseThrow(()-> new ResolutionException("No Records"));
+        entity.setFirstName(person.getFirstName());
+        entity.setLastName(person.getLastName());
+        entity.setAddress(person.getAddress());
+        entity.setGender(person.getGender());
+        return personRepository.save(entity);
     }
 
-    public void delete(String id) {
+    public void delete(Long id) {
 
         logger.info("Deleting one Person!");
-
+        Person entity = personRepository.findById(id)
+                .orElseThrow(()-> new ResolutionException("No Records"));
+        personRepository.delete(entity);
     }
 
 
 
-    public Person findById(String  id) {
-        logger.info("Finding person with id");
 
-        Person person = new Person();
-        person.setId(counter.incrementAndGet());
-        person.setFirstName("Juan");
-        person.setLastName("Rodrigues");
-        person.setAddress("Carrera 123 # 45-67");
-        person.setGender("Masculino");
-        return person;
-    }
-    private Person mockPeson(int i) {
-        Person person = new Person();
-        person.setId(counter.incrementAndGet());
-        person.setFirstName("Juan" + i);
-        person.setLastName("Rodrigues" + i);
-        person.setAddress("Carrera " + i + " # 45-67");
-        person.setGender("Masculino");
-        return person;
-    }
 }

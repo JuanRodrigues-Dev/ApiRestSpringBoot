@@ -1,3 +1,15 @@
 spring:
   application:
     name: Springboot
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/springboot?useTimezone=true&serverTimezone=UTC
+    username: root
+    password: Juan102114@
+  jpa:
+    hibernate:
+      ddl-auto: update
+      prorperties:
+        hibernate:
+          dialect: org.hibernate.dialect.MySQL8Dialect
+      show-sql: false
